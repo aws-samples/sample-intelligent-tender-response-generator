@@ -1,0 +1,53 @@
+# Dependabot configuration.
+#
+# Without this file, every security alert opens its own pull request. The
+# groups below collect them into one pull request per ecosystem, so the repo
+# gets at most one npm, one Docker and one pip pull request each week.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /front-end
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      npm-minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directories:
+      - /infra/assets/agent_code/document_classifier
+      - /infra/assets/agent_code/response_generator
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      docker:
+        patterns: ["*"]
+
+  # Most requirements files are not pinned, so Dependabot can only raise
+  # alerts or updates for the pinned entries (for example pytest).
+  - package-ecosystem: pip
+    directories:
+      - /infra
+      - /infra/assets/agent_code/document_classifier
+      - /infra/assets/agent_code/response_generator
+      - /infra/assets/lambda/func_capture_workflow_orchestration_errors
+      - /infra/assets/lambda/func_chunk_pdf_files
+      - /infra/infra/reusable_components/web_socket/assets/lambda/layer
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      pip-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      pip-version-updates:
+        applies-to: version-updates
+        patterns: ["*"]

@@ -8,8 +8,8 @@ import AuthGate from "./utils/AuthGate";
 
 
 const cognitoAuthConfig = {
-    authority: process.env.REACT_APP_COGNITO_AUTHORITY,
-    client_id: process.env.REACT_APP_USER_POOL_CLIENT_ID,
+    authority: import.meta.env.REACT_APP_COGNITO_AUTHORITY,
+    client_id: import.meta.env.REACT_APP_USER_POOL_CLIENT_ID,
     redirect_uri: window.location.origin,
     post_logout_redirect_uri: `${window.location.origin}/login`,
     response_type: "code",
@@ -28,7 +28,7 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 // redirect and supply a mock auth context so the interface can be viewed on
 // localhost without a deployed backend. This branch is inert in normal builds
 // (the flag is unset), so the deployed app's authentication is unaffected.
-const isPreview = process.env.REACT_APP_PREVIEW === 'true';
+const isPreview = import.meta.env.REACT_APP_PREVIEW === 'true';
 
 const mockAuth = {
     isLoading: false,
