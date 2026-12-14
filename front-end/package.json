@@ -7,20 +7,20 @@
     "node": "^20.19.0 || >=22.12.0"
   },
   "dependencies": {
-    "@cloudscape-design/collection-hooks": "^1.0.76",
-    "@cloudscape-design/components": "^3.0.1104",
+    "@cloudscape-design/collection-hooks": "^1.0.113",
+    "@cloudscape-design/components": "^3.0.1439",
     "axios": "^1.22.0",
     "lucide-react": "^0.542.0",
-    "oidc-client-ts": "^3.3.0",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1",
+    "oidc-client-ts": "^3.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
-    "react-oidc-context": "^3.3.0",
+    "react-oidc-context": "^3.3.1",
     "react-router-dom": "^7.18.7",
     "rehype-sanitize": "^6.0.0",
     "remark-gfm": "^4.0.1",
     "web-vitals": "^2.1.4",
-    "zustand": "^5.0.10"
+    "zustand": "^5.1.0"
   },
   "scripts": {
     "start": "vite",
