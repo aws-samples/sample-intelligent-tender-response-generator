@@ -1,7 +1,7 @@
 # Front-end (React + Cloudscape)
 
 The web client for the *Intelligent Tender Response Generator* — a
-[Create React App](https://github.com/facebook/create-react-app) project using the
+[Vite](https://vite.dev/) project using the
 [Cloudscape Design System](https://cloudscape.design/). It lets a signed-in user upload
 tender documents, start a response-generation workflow, and watch progress in real time
 over a WebSocket.
@@ -64,7 +64,7 @@ The flag is off by default and has no effect on a normal build or the deployed a
 - **File uploads** — the input-files picker accepts **images, Word documents (.docx) and
   PDF** only. Both the file picker and drag-and-drop are validated client-side, and
   unsupported files are reported via a Cloudscape Flashbar
-  (`src/reusable_components/file_upload/file_upload.js`).
+  (`src/reusable_components/file_upload/file_upload.jsx`).
 - **Real-time updates** — workflow progress arrives over the WebSocket and updates the
   Zustand stores in `src/data_store/`.
 
@@ -72,10 +72,13 @@ The flag is off by default and has no effect on a normal build or the deployed a
 
 | Command | Description |
 | ------- | ----------- |
-| `npm start` | Run the dev server on `http://localhost:3000`. |
-| `npm run build` | Production build into `build/` (Amplify runs this during its hosted build). |
-| `npm test` | Run the test runner in watch mode. |
+| `npm start` | Run the Vite dev server on `http://localhost:3000` (same as `npm run dev`). |
+| `npm run build` | Production build into `build/` (Amplify runs this during its hosted build, see [`amplify.yml`](amplify.yml)). |
+| `npm run preview` | Serve the production build from `build/` on `http://localhost:3000`. |
 
-> `npm audit` reports advisories in CRA's **build-time** tooling (webpack, jest, eslint,
-> etc.). These run only during `npm run build`/test and are **not** part of the shipped
-> browser bundle. See the Security section of the [root README](../README.md).
+Vite needs Node.js 20.19+ or 22.12+.
+
+> **Variable names.** The app keeps the `REACT_APP_` prefix so the CDK construct and the
+> Amplify environment variables did not change with the move from Create React App to
+> Vite. In code they are read as `import.meta.env.REACT_APP_*` (see `envPrefix` in
+> [`vite.config.js`](vite.config.js)). Only variables with this prefix reach the browser.

@@ -5,3 +5,6 @@ node_modules
 # macOS files
 .DS_Store
 src/.DS_Store
+.env.local
+.env.*.local
+build

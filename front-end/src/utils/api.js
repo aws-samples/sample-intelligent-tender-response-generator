@@ -46,30 +46,30 @@ export async function uploadFile(file, uploadUrl, tags) {
 
 export class Endpoint {
     constructor(path, headers={}, body={}, method='GET') {
-        this.url = process.env.REACT_APP_API_URL + path
+        this.url = import.meta.env.REACT_APP_API_URL + path
         this.method = method
         this.body = body
         this.headers = headers
     }
 
     static scanAnalysis(token) {
-        return new Endpoint('/analysis', {'Authorization': token, 'x-api-key': process.env.REACT_APP_API_KEY})
+        return new Endpoint('/analysis', {'Authorization': token, 'x-api-key': import.meta.env.REACT_APP_API_KEY})
     }
 
     static getEnumCategories(token) {
-        return new Endpoint('/enum-categories', {'Authorization': token, 'x-api-key': process.env.REACT_APP_API_KEY})
+        return new Endpoint('/enum-categories', {'Authorization': token, 'x-api-key': import.meta.env.REACT_APP_API_KEY})
     }
 
     static getAnalysis(token, analysisId) {
-        return new Endpoint(`/analysis/${analysisId}`, {'Authorization': token, 'x-api-key': process.env.REACT_APP_API_KEY})
+        return new Endpoint(`/analysis/${analysisId}`, {'Authorization': token, 'x-api-key': import.meta.env.REACT_APP_API_KEY})
     }
 
     static getAnalysisInputFiles(token, analysisId) {
-        return new Endpoint(`/analysis/${analysisId}/input-files`, {'Authorization': token, 'x-api-key': process.env.REACT_APP_API_KEY})
+        return new Endpoint(`/analysis/${analysisId}/input-files`, {'Authorization': token, 'x-api-key': import.meta.env.REACT_APP_API_KEY})
     }
 
     static getAnalysisResponseFiles(token, analysisId) {
-        return new Endpoint(`/analysis/${analysisId}/response-files`, {'Authorization': token, 'x-api-key': process.env.REACT_APP_API_KEY})
+        return new Endpoint(`/analysis/${analysisId}/response-files`, {'Authorization': token, 'x-api-key': import.meta.env.REACT_APP_API_KEY})
     }
 
     static startAnalysis(token, analysisId, referenceTender, contractTypeId) {
@@ -78,7 +78,7 @@ export class Endpoint {
             contractTypeId: contractTypeId,
         });
 
-        return new Endpoint(`/analysis/${analysisId}/start?${params.toString()}`, {'Authorization': token, 'x-api-key': process.env.REACT_APP_API_KEY})
+        return new Endpoint(`/analysis/${analysisId}/start?${params.toString()}`, {'Authorization': token, 'x-api-key': import.meta.env.REACT_APP_API_KEY})
     }
 
     static listTenders(token, path) {
@@ -86,7 +86,7 @@ export class Endpoint {
             path: path
         });
 
-        return new Endpoint(`/list-tenders?${params.toString()}`, {'Authorization': token, 'x-api-key': process.env.REACT_APP_API_KEY})
+        return new Endpoint(`/list-tenders?${params.toString()}`, {'Authorization': token, 'x-api-key': import.meta.env.REACT_APP_API_KEY})
     }
 
     static generateDownloadUrl(token, analysisId, key) {
@@ -94,13 +94,13 @@ export class Endpoint {
             key: key
         });
 
-        return new Endpoint(`/analysis/${analysisId}/generate-download-url?${params.toString()}`, {'Authorization': token, 'x-api-key': process.env.REACT_APP_API_KEY})
+        return new Endpoint(`/analysis/${analysisId}/generate-download-url?${params.toString()}`, {'Authorization': token, 'x-api-key': import.meta.env.REACT_APP_API_KEY})
     }
 
     static generateUploadUrl(token, analysisId, keys) {
         return new Endpoint(
             `/analysis/${analysisId}/generate-upload-url`,
-            {'Authorization': token, 'x-api-key': process.env.REACT_APP_API_KEY},
+            {'Authorization': token, 'x-api-key': import.meta.env.REACT_APP_API_KEY},
             keys,
             'POST'
         )
@@ -109,7 +109,7 @@ export class Endpoint {
     static deleteFiles(token, analysisId, files) {
         return new Endpoint(
             `/analysis/${analysisId}/delete-files`,
-            {'Authorization': token, 'x-api-key': process.env.REACT_APP_API_KEY},
+            {'Authorization': token, 'x-api-key': import.meta.env.REACT_APP_API_KEY},
             files,
             'POST'
         )
@@ -118,7 +118,7 @@ export class Endpoint {
     static deleteKb(token, analysisId) {
         return new Endpoint(
             `/analysis/${analysisId}/kb`,
-            {'Authorization': token, 'x-api-key': process.env.REACT_APP_API_KEY},
+            {'Authorization': token, 'x-api-key': import.meta.env.REACT_APP_API_KEY},
             '',
             'DELETE'
         )

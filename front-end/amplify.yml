@@ -1,0 +1,22 @@
+# Build settings for the AWS Amplify app that hosts this front-end.
+# Amplify reads this file from the root of the CodeCommit repository that
+# FrontEndStack seeds with the contents of this folder.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        # Vite needs Node.js 20.19+ or 22.12+.
+        - nvm install 22
+        - nvm use 22
+        - npm ci
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: build
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*

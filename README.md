@@ -110,7 +110,7 @@ The durable orchestrator runs those six steps server-side; see the
 │   ├── project_config.json    Stack names and model IDs/ARNs
 │   ├── infra/                 Stack definitions + reusable CDK constructs
 │   └── assets/                Lambda function code and AgentCore agent code
-└── front-end/     React (Create React App) + Cloudscape Design System web client
+└── front-end/     React (Vite) + Cloudscape Design System web client
     └── src/                   Application source; reads backend wiring from REACT_APP_* env
 ```
 
@@ -118,7 +118,7 @@ The durable orchestrator runs those six steps server-side; see the
 
 - An AWS account and credentials with permission to deploy the resources above.
 - [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) v2, configured (`aws configure`).
-- [Node.js](https://nodejs.org/) 18+ and npm (to build the front-end).
+- [Node.js](https://nodejs.org/) 20.19+ or 22.12+ and npm (to run the front-end locally).
 - [Python](https://www.python.org/) 3.12+ and `pip` (the deployed Lambda functions and
   AgentCore runtimes target Python 3.14; Docker handles their bundling).
 - [AWS CDK](https://docs.aws.amazon.com/cdk/v2/guide/getting_started.html) v2 (`npm install -g aws-cdk`).
@@ -185,7 +185,7 @@ APP_ID=$(aws amplify list-apps \
 aws amplify start-job --app-id "$APP_ID" --branch-name main --job-type RELEASE
 ```
 
-The build runs `npm install && npm run build` and deploys; allow a few minutes, then open
+The build runs `npm ci && npm run build` (see [front-end/amplify.yml](front-end/amplify.yml)) and deploys; allow a few minutes, then open
 the `main` branch URL.
 
 ### Allow the Amplify domain in Cognito
@@ -334,12 +334,13 @@ This is sample/prototyping code. Before using it beyond experimentation:
 - S3 buckets block public access, enforce SSL, and use S3-managed encryption.
 - IAM policies in a few places use broad permissions for sample simplicity — scope them
   down for production.
-- **Front-end dependencies:** the React app is built with Create React App
-  (`react-scripts`). Runtime dependencies are kept patched, but `npm audit` reports
-  advisories in CRA's **build-time** tooling (webpack, jest, eslint, svgo, workbox, etc.).
-  These run only during `npm run build`/test and are **not part of the shipped browser
-  bundle**; they cannot be fully resolved without ejecting CRA or migrating the build
-  tooling. Review and, for production, consider migrating to a maintained build tool.
+- **Front-end dependencies:** the React app is built with [Vite](https://vite.dev/).
+  Dependabot ([.github/dependabot.yml](.github/dependabot.yml)) groups dependency and
+  security updates into one pull request per ecosystem each week. Run `npm audit` in
+  `front-end/` to check the current state.
+- **Local environment files:** `front-end/.env.local` holds your backend values (including
+  the API key). It is git-ignored and is not copied into the CodeCommit repository that
+  Amplify builds from.
 - See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a security issue.
 
 ## License

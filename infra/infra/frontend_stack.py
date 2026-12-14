@@ -47,7 +47,12 @@ class FrontendStack(Stack):
         self.zip_web_app_code(
             web_app_path, web_app_zip,
             excludes=['.idea', 'node_modules', '.git', 'build'],
-            exclude_files=['.DS_Store', '.env'],
+            # Local env files hold a developer's backend values (including the
+            # API key); never publish them to the CodeCommit repository.
+            exclude_files=[
+                '.DS_Store', '.env', '.env.local',
+                '.env.development.local', '.env.production.local',
+            ],
         )
 
         repo = codecommit.Repository(

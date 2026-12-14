@@ -8,7 +8,7 @@ import {useEnumCategoriesDataStore} from "../data_store/enumCategoriesDataStore.
 import {Endpoint, handleResponse, sendRequest} from "../utils/api";
 import {PREVIEW_ENUM_CATEGORIES} from "../utils/previewData";
 
-const IS_PREVIEW = process.env.REACT_APP_PREVIEW === 'true';
+const IS_PREVIEW = import.meta.env.REACT_APP_PREVIEW === 'true';
 
 
 export const App = () => {
@@ -24,7 +24,7 @@ export const App = () => {
             return;
         }
 
-        startWebSocket(process.env.REACT_APP_WSS_URL, auth.user.id_token);
+        startWebSocket(import.meta.env.REACT_APP_WSS_URL, auth.user.id_token);
         getEnumCategories()
     }, []);
 
